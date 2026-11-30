@@ -262,7 +262,7 @@ document.querySelectorAll('.has-drop>a').forEach(function(a){
       <div class="quiz-opts">
         <label class="quiz-opt"><input type="radio" name="q1" value="small"/> 1 to 15 people</label>
         <label class="quiz-opt"><input type="radio" name="q1" value="mid"/> 16 to 60 people</label>
-        <label class="quiz-opt"><input type="radio" name="q1" value="large"/> 61 or more people</label>
+        <label class="quiz-opt"><input type="radio" name="q1" value="large"/> 61 to 200 people</label>
       </div>
       <div class="quiz-q">2. Which tools do you use?</div>
       <div class="quiz-opts">
@@ -440,7 +440,7 @@ function runQuiz(){
   input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
 })();
 </script>
-<script>if(!new URLSearchParams(location.search).has("preview")){var s=document.createElement("script");s.src="https://multum-site-analytics.netlify.app/track.js";s.dataset.site="plaiceholder";s.defer=true;document.head.appendChild(s);}</script>
+<script>try{if(new URLSearchParams(location.search).has("preview"))sessionStorage.setItem("preview","1");}catch(e){}if(!sessionStorage.getItem("preview")){var s=document.createElement("script");s.src="https://multum-site-analytics.netlify.app/track.js";s.dataset.site="plaiceholder";s.defer=true;document.head.appendChild(s);}</script>
 <script>
 (function(){
   function killBadge(){

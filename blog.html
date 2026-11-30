@@ -56,24 +56,7 @@ document.querySelectorAll('.has-drop>a').forEach(function(a){
 <section class="section section-white">
   <div class="inner">
     <div class="post-grid">
-<a href="blog/how-to-test-an-ai-agent-before-you-trust-it.html" class="post-card">
-  <span class="post-tag">Machine Learning</span>
-  <h3>How to Test an AI Agent Before You Trust It</h3>
-  <p class="post-preview">Most AI agent pilots stall because nobody knows if they worked. Here&#x27;s how to test an agent on 20 real records and what to measure after launch.</p>
-  <span class="post-date">November 30, 2026</span>
-</a>
-<a href="blog/google-november-2026-core-update-what-to-do.html" class="post-card">
-  <span class="post-tag">SEO</span>
-  <h3>Google&#x27;s November 2026 Core Update: What to Do Now</h3>
-  <p class="post-preview">Google&#x27;s third core update of 2026 finished rolling out on November 24. Here&#x27;s how to read your traffic, when to compare data, and what to actually change.</p>
-  <span class="post-date">November 25, 2026</span>
-</a>
-<a href="blog/ranking-isnt-enough-getting-cited-by-ai-search.html" class="post-card">
-  <span class="post-tag">GEO</span>
-  <h3>Ranking Isn&#x27;t Enough: How to Get Cited by AI Search in 2026</h3>
-  <p class="post-preview">Page one no longer guarantees you show up in AI answers. What the 2026 data says about how AI search picks sources, and six habits that help.</p>
-  <span class="post-date">November 23, 2026</span>
-</a>
+<p style="color:var(--muted);grid-column:1/-1;">Posts coming soon.</p>
     </div>
   </div>
 </section>
@@ -191,7 +174,7 @@ document.querySelectorAll('.has-drop>a').forEach(function(a){
   input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
 })();
 </script>
-<script>if(!new URLSearchParams(location.search).has("preview")){var s=document.createElement("script");s.src="https://multum-site-analytics.netlify.app/track.js";s.dataset.site="plaiceholder";s.defer=true;document.head.appendChild(s);}</script>
+<script>try{if(new URLSearchParams(location.search).has("preview"))sessionStorage.setItem("preview","1");}catch(e){}if(!sessionStorage.getItem("preview")){var s=document.createElement("script");s.src="https://multum-site-analytics.netlify.app/track.js";s.dataset.site="plaiceholder";s.defer=true;document.head.appendChild(s);}</script>
 <script>
 (function(){
   function killBadge(){
