@@ -62,7 +62,7 @@ document.querySelectorAll('.has-drop>a').forEach(function(a){
 <div class="page-banner">
   <div class="page-banner-inner">
     <h1>The Agent Catalog</h1>
-    <p>Catalog agents start at $1,500. Custom agents are scoped to your process. Every build is fixed price.</p>
+    <p>Catalog agents start at $1,500 setup, or a $2,250 launch package with 3 months of care included. Custom agents are scoped to your process. Every build is fixed price.</p>
   </div>
 </div>
 <section class="section section-light">
@@ -331,10 +331,10 @@ function runQuiz(){
   var q3=document.querySelector('input[name="q3"]:checked');
   if(!q3){alert('Please answer all three questions.');return;}
   var recs={
-    'prospect':'<strong>Signal Prospector</strong>, finds companies showing buying signals and saves the right contacts to your CRM. Advanced tier, from $6,000.',
-    'churn':'<strong>Renewal Risk Radar</strong>, flags accounts at risk before renewal with evidence from tickets, notes, and usage. Standard tier, from $3,500.',
-    'invoice':'<strong>Invoice Checker</strong>, matches every invoice to its PO and flags problems with dollars at risk before you pay. Standard tier, from $3,500.',
-    'data':'<strong>CRM Hygiene</strong> or <strong>Weekly KPI Writer</strong>, clean your data or get a Monday summary of what moved and why. Starter tier, from $1,500.'
+    'prospect':'<strong>Signal Prospector</strong>, finds companies showing buying signals and saves the right contacts to your CRM. Advanced tier: $8,250 launch package ($6,000 setup + 3 months of care).',
+    'churn':'<strong>Renewal Risk Radar</strong>, flags accounts at risk before renewal with evidence from tickets, notes, and usage. Standard tier: $4,850 launch package ($3,500 setup + 3 months of care).',
+    'invoice':'<strong>Invoice Checker</strong>, matches every invoice to its PO and flags problems with dollars at risk before you pay. Standard tier: $4,850 launch package ($3,500 setup + 3 months of care).',
+    'data':'<strong>CRM Hygiene</strong> or <strong>Weekly KPI Writer</strong>, clean your data or get a Monday summary of what moved and why. Starter tier: $2,250 launch package ($1,500 setup + 3 months of care).'
   };
   var el=document.getElementById('quiz-result');
   el.innerHTML='We suggest: '+recs[q3.value]+'<br/><br/><a href="contact.html" style="color:var(--blue);font-weight:700;">Book a free call to confirm →</a>';
