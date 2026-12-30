@@ -76,25 +76,25 @@ document.querySelectorAll('.has-drop>a').forEach(function(a){
         <select id="roi-agent" style="width:100%;padding:.65rem .9rem;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;background:#fff;color:var(--ink);">
           <option value="none">,  Not sure yet , </option>
           <optgroup label="Sales">
-            <option value="6000,750,20">Signal Prospector</option>
-            <option value="3500,450,12">Inbound Lead Researcher</option>
-            <option value="1500,250,8">CRM Hygiene</option>
-            <option value="3500,450,10">Deal Follow-up Drafter</option>
-            <option value="1500,250,6">Meeting Prep Briefs</option>
+            <option value="8250,750,20">Signal Prospector</option>
+            <option value="4850,450,12">Inbound Lead Researcher</option>
+            <option value="2250,250,8">CRM Hygiene</option>
+            <option value="4850,450,10">Deal Follow-up Drafter</option>
+            <option value="2250,250,6">Meeting Prep Briefs</option>
           </optgroup>
           <optgroup label="Customer Success">
-            <option value="3500,450,15">Renewal Risk Radar</option>
-            <option value="1500,250,18">Support Ticket Triage</option>
-            <option value="1500,250,10">Customer Onboarding Tracker</option>
+            <option value="4850,450,15">Renewal Risk Radar</option>
+            <option value="2250,250,18">Support Ticket Triage</option>
+            <option value="2250,250,10">Customer Onboarding Tracker</option>
           </optgroup>
           <optgroup label="Back Office">
-            <option value="3500,450,12">Invoice Checker</option>
-            <option value="3500,450,14">Resume Screener</option>
-            <option value="1500,250,6">Weekly KPI Writer</option>
+            <option value="4850,450,12">Invoice Checker</option>
+            <option value="4850,450,14">Resume Screener</option>
+            <option value="2250,250,6">Weekly KPI Writer</option>
           </optgroup>
           <optgroup label="Marketing">
-            <option value="1500,250,8">Competitor Watch</option>
-            <option value="6000,750,20">RFP and Questionnaire Drafter</option>
+            <option value="2250,250,8">Competitor Watch</option>
+            <option value="8250,750,20">RFP and Questionnaire Drafter</option>
           </optgroup>
         </select>
       </div>
@@ -130,7 +130,7 @@ document.querySelectorAll('.has-drop>a').forEach(function(a){
         <a href="contact.html" class="btn btn-grad">Book a free call →</a>
       </div>
 
-      <p class="calc-note" id="roi-note" style="display:none;">Conservative estimate based on typical deployments. Your pilot measures the actual number before the full run.</p>
+      <p class="calc-note" id="roi-note" style="display:none;">Estimate. Your pilot measures the real number. Payback uses the launch package price, which includes your first 3 months of care.</p>
       <a href="contact.html" class="btn btn-grad" id="roi-cta" style="display:none;margin-top:1.25rem;">Get the real number for your business →</a>
     </div>
 
@@ -171,7 +171,7 @@ document.querySelectorAll('.has-drop>a').forEach(function(a){
     cta.style.display     = 'inline-block';
 
     var parts   = v.split(',');
-    var setup   = +parts[0];
+    var launch  = +parts[0];   // launch package: setup + first 3 months of care
     var care    = +parts[1];
     var hrsBase = +parts[2];
     var people  = +peopleIn.value;
@@ -180,7 +180,7 @@ document.querySelectorAll('.has-drop>a').forEach(function(a){
     var hrsMonth = hrsBase * people;
     var saveYear = hrsMonth * cost * 12;
     var saveMo   = hrsMonth * cost;
-    var paybackWks = setup / ((saveMo - care) / 4.33);
+    var paybackWks = launch / (saveMo / 4.33);   // care is included for the first 3 months
 
     document.getElementById('roi-hrs').textContent  = hrsMonth + ' hrs';
     document.getElementById('roi-save').textContent = '$' + Math.round(saveYear).toLocaleString();

@@ -1,25 +1,25 @@
 # {PlAIceholder}
 
-> Done-for-you AI agents for companies with 10 to 200 employees. Each agent takes over one slow, repetitive judgment task inside tools the company already uses (HubSpot, Salesforce, Apollo, Zendesk, Slack, QuickBooks). Fixed price: setup $1,500 (Starter), $3,500 (Standard) or $6,000 (Advanced); care plans $250, $450 or $750 per month. Live in about two weeks after a 20-record pilot. Works with the AI the client already uses: Claude, ChatGPT, Perplexity, Grok, Gemini or Copilot. Runs in the client's own accounts with their own keys; people approve every send, payment and hire.
+> Done-for-you AI agents for companies with 10 to 200 employees. Each agent takes over one slow, repetitive judgment task inside tools the company already uses (HubSpot, Salesforce, Apollo, Zendesk, Slack, QuickBooks). Fixed-price launch packages: $2,250 (Starter), $4,850 (Standard) or $8,250 (Advanced), each including setup and the first 3 months of care; then care plans of $250, $450 or $750 per month. Live in about two weeks after a 20-record pilot. Works with the AI the client already uses: Claude, ChatGPT, Perplexity, Grok, Gemini or Copilot. Runs in the client's own accounts with their own keys; people approve every send, payment and hire.
 
 ## Core pages
 - [Agent catalog](https://plaiceholder.io/agents.html): 13 agents for sales, customer success, back office and marketing
 - [How it works](https://plaiceholder.io/how-it-works.html): the five-step agent pattern, two-week process and safety rules
-- [Pricing](https://plaiceholder.io/pricing.html): fixed setup prices, care plans and pricing rules
+- [Pricing](https://plaiceholder.io/pricing.html): launch packages, care plans and pricing rules
 - [ROI calculator](https://plaiceholder.io/roi.html): estimate hours saved and payback
 - [Case study](https://plaiceholder.io/case-study.html): an AI sales prospecting agent built in four days
 - [FAQ](https://plaiceholder.io/faq.html): cost, data, ownership, safety
 
 ## Agents with live demos
-- [Invoice Checker](https://plaiceholder.io/ai-agents/invoice-checker.html): An AI agent that matches vendor invoices to purchase orders in QuickBooks or CSV exports, flags duplicates and overbilling, and never changes your books. Setup $3,500.
-- [Renewal Risk Radar](https://plaiceholder.io/ai-agents/renewal-risk-radar.html): An AI agent that reads tickets, notes and usage for every upcoming renewal, scores churn risk with evidence and alerts your CS team in Slack. Setup $3,500.
-- [Signal Prospector](https://plaiceholder.io/ai-agents/signal-prospector.html): An AI agent that finds companies showing buying signals in the news, explains why now, finds verified contacts and saves it all to HubSpot or Salesforce. Setup $6,000.
+- [Invoice Checker](https://plaiceholder.io/ai-agents/invoice-checker.html): An AI agent that matches vendor invoices to purchase orders in QuickBooks or CSV exports, flags duplicates and overbilling, and never changes your books. $4,850 launch package.
+- [Renewal Risk Radar](https://plaiceholder.io/ai-agents/renewal-risk-radar.html): An AI agent that reads tickets, notes and usage for every upcoming renewal, scores churn risk with evidence and alerts your CS team in Slack. $4,850 launch package.
+- [Signal Prospector](https://plaiceholder.io/ai-agents/signal-prospector.html): An AI agent that finds companies showing buying signals in the news, explains why now, finds verified contacts and saves it all to HubSpot or Salesforce. $8,250 launch package.
 
 ## Integrations
-- [Custom AI Agents for HubSpot](https://plaiceholder.io/integrations/hubspot.html): AI agents that work inside HubSpot: prospect research, lead scoring, CRM cleanup, deal follow-ups and renewal risk. Fixed price from $1,500 setup, live in about two weeks.
-- [Salesforce AI Automation for Small Teams](https://plaiceholder.io/integrations/salesforce.html): Fixed-price AI agents that work inside Salesforce: prospect research, lead scoring, data cleanup and renewal risk. Setup from $1,500, live in about two weeks.
-- [Zendesk AI Agents for Ticket Triage and Churn Risk](https://plaiceholder.io/integrations/zendesk.html): AI agents that work with Zendesk: tag and route new tickets with draft replies, and read ticket history to flag customers at risk of not renewing. From $1,500 setup.
-- [QuickBooks AI Automation: Invoice Checking Agent](https://plaiceholder.io/integrations/quickbooks.html): An AI agent that reads bills and purchase orders in QuickBooks Online, flags duplicates, overbilling and missing POs, and never changes your books. $3,500 setup.
+- [Custom AI Agents for HubSpot](https://plaiceholder.io/integrations/hubspot.html): AI agents that work inside HubSpot: prospect research, lead scoring, CRM cleanup, deal follow-ups and renewal risk. Launch packages from $2,250 with 3 months of care included.
+- [Salesforce AI Automation for Small Teams](https://plaiceholder.io/integrations/salesforce.html): Fixed-price AI agents that work inside Salesforce: prospect research, lead scoring, data cleanup and renewal risk. Launch packages from $2,250, live in about two weeks.
+- [Zendesk AI Agents for Ticket Triage and Churn Risk](https://plaiceholder.io/integrations/zendesk.html): AI agents that work with Zendesk: tag and route new tickets with draft replies, and read ticket history to flag customers at risk of not renewing. Launch packages from $2,250.
+- [QuickBooks AI Automation: Invoice Checking Agent](https://plaiceholder.io/integrations/quickbooks.html): An AI agent that reads bills and purchase orders in QuickBooks Online, flags duplicates, overbilling and missing POs, and never changes your books. $4,850 launch package.
 
 ## Guides
 - [How much does a custom AI agent cost?](https://plaiceholder.io/blog/how-much-does-a-custom-ai-agent-cost.html)

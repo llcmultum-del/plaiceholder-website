@@ -24,7 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_content import (AGENT_PAGES, INTEGRATION_PAGES, AGENT_BLURBS,  # noqa: E402
-                         AGENT_PAGE_SLUGS, TIER_SETUP, TIER_CARE, ROOT_META)
+                         AGENT_PAGE_SLUGS, TIER_SETUP, TIER_CARE, TIER_LAUNCH, ROOT_META)
 
 SITE = "https://plaiceholder.io"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -117,9 +117,10 @@ def pricing_schema():
     for tier, qual in [("Starter", "One tool in, one tool out, no outside data"),
                        ("Standard", "2 to 3 tools, AI research or scoring, a dashboard"),
                        ("Advanced", "Several tools, outside data, batch research, spending caps, rep training")]:
-        offers.append({"@type": "Offer", "name": f"{tier} AI agent setup", "description": qual,
-                       "price": TIER_SETUP[tier], "priceCurrency": "USD"})
-        offers.append({"@type": "Offer", "name": f"{tier} care plan",
+        offers.append({"@type": "Offer", "name": f"{tier} launch package",
+                       "description": f"{qual}. Setup (${TIER_SETUP[tier]:,}) plus the first 3 months of care.",
+                       "price": TIER_LAUNCH[tier], "priceCurrency": "USD"})
+        offers.append({"@type": "Offer", "name": f"{tier} care plan from month 4",
                        "priceSpecification": {"@type": "UnitPriceSpecification", "price": TIER_CARE[tier],
                                               "priceCurrency": "USD", "unitCode": "MON"}})
     return {"@type": "Service", "name": "Done-for-you AI agents", "serviceType": "AI agent setup and care",
@@ -272,18 +273,20 @@ def build_agent_pages():
         path = f"ai-agents/{a["slug"]}.html"
         url = f"{SITE}/{path}"
         title = f"{a['title']} | {{{BRAND}}}"
-        sub = f"{a['tier']} tier &middot; ${a['setup']:,} setup &middot; ${a['care']}/month care &middot; live in about two weeks"
-        pricing = (f"<h2>Pricing</h2>\n<p>{a['name']} is a {a['tier']}-tier agent: <strong>${a['setup']:,} setup</strong> "
-                   f"and a <strong>${a['care']}/month care plan</strong> covering monitoring, fixes when your tools change, "
-                   f"tuning hours and a monthly results report. AI usage is billed to you at cost by the provider. "
+        launch = TIER_LAUNCH[a['tier']]
+        sub = f"{a['tier']} tier &middot; ${launch:,} launch package incl. 3 months of care &middot; then ${a['care']}/month &middot; live in about two weeks"
+        pricing = (f"<h2>Pricing</h2>\n<p>{a['name']} is a {a['tier']}-tier agent: {'an' if str(launch).startswith('8') else 'a'} <strong>${launch:,} launch package</strong> "
+                   f"(${a['setup']:,} setup plus your first 3 months of care), then a <strong>${a['care']}/month care plan</strong> covering "
+                   f"monitoring, fixes when your tools or AI model change, tuning hours and a monthly results report. "
+                   f"AI usage is billed to you at cost by the provider. "
                    f"See <a href=\"pricing.html\">full pricing</a> or estimate your payback with the "
                    f"<a href=\"roi.html\">ROI calculator</a>.</p>")
         body = a["body"].strip() + "\n\n" + pricing + "\n\n" + faq_html(a["faq"])
         product = {"@type": "Service", "name": a["name"], "serviceType": "AI agent",
                    "description": a["description"], "url": url, "provider": {"@id": SITE + "/#org"},
                    "category": a["tag"],
-                   "offers": [{"@type": "Offer", "name": "Setup", "price": a["setup"], "priceCurrency": "USD"},
-                              {"@type": "Offer", "name": "Care plan", "priceSpecification": {
+                   "offers": [{"@type": "Offer", "name": "Launch package (setup + 3 months of care)", "price": TIER_LAUNCH[a["tier"]], "priceCurrency": "USD"},
+                              {"@type": "Offer", "name": "Care plan from month 4", "priceSpecification": {
                                   "@type": "UnitPriceSpecification", "price": a["care"], "priceCurrency": "USD",
                                   "unitCode": "MON"}}]}
         crumbs = breadcrumb([("Home", SITE + "/"), ("Agents", SITE + "/agents.html"), (a["name"], url)])
@@ -300,10 +303,10 @@ def build_integration_pages():
         for s in it["agents"]:
             name, blurb, tier = AGENT_BLURBS[s]
             label = f'<a href="ai-agents/{s}.html">{name}</a>' if s in AGENT_PAGE_SLUGS else name
-            cards.append(f"<li><strong>{label}</strong> ({tier}, ${TIER_SETUP[tier]:,} setup): {esc(blurb)}</li>")
+            cards.append(f"<li><strong>{label}</strong> ({tier}, ${TIER_LAUNCH[tier]:,} launch package): {esc(blurb)}</li>")
         body = (f"<p><strong>{esc(it['intro'])}</strong></p>\n"
                 f"<p>Every agent is fixed price, proven on 20 of your real records before the full run, and handed over with training. "
-                f"Setup starts at $1,500, and most agents are live in about two weeks.</p>\n"
+                f"Launch packages start at $2,250 with your first 3 months of care included, and most agents are live in about two weeks.</p>\n"
                 f"<h2>AI agents that work with {it['tool']}</h2>\n<ul>\n" + "\n".join(cards) + "\n</ul>\n"
                 f"<p>See all 13 agents in the <a href=\"agents.html\">agent catalog</a>.</p>\n"
                 f"<h2>How the {it['tool']} connection works</h2>\n<ul>\n" +
@@ -318,10 +321,10 @@ def build_integration_pages():
                 + faq_html(it["faq"]))
         svc = {"@type": "Service", "name": it["title"], "serviceType": f"AI agents for {it['tool']}",
                "description": it["description"], "url": url, "provider": {"@id": SITE + "/#org"},
-               "offers": {"@type": "AggregateOffer", "lowPrice": 1500, "highPrice": 6000, "priceCurrency": "USD"}}
+               "offers": {"@type": "AggregateOffer", "lowPrice": 2250, "highPrice": 8250, "priceCurrency": "USD"}}
         crumbs = breadcrumb([("Home", SITE + "/"), ("Integrations", SITE + "/agents.html"), (it["tool"], url)])
         render(path, title, it["description"], "Integrations", it["h1"],
-               "Fixed price &middot; setup from $1,500 &middot; live in about two weeks", body,
+               "Fixed price &middot; launch packages from $2,250 &middot; live in about two weeks", body,
                [ORG, svc, crumbs, faq_ld(it["faq"])])
 
 
@@ -334,15 +337,15 @@ def write_llms_txt():
         "",
         "> Done-for-you AI agents for companies with 10 to 200 employees. Each agent takes over one slow, "
         "repetitive judgment task inside tools the company already uses (HubSpot, Salesforce, Apollo, Zendesk, "
-        "Slack, QuickBooks). Fixed price: setup $1,500 (Starter), $3,500 (Standard) or $6,000 (Advanced); care "
-        "plans $250, $450 or $750 per month. Live in about two weeks after a 20-record pilot. Works with the AI "
+        "Slack, QuickBooks). Fixed-price launch packages: $2,250 (Starter), $4,850 (Standard) or $8,250 "
+        "(Advanced), each including setup and the first 3 months of care; then care plans of $250, $450 or $750 per month. Live in about two weeks after a 20-record pilot. Works with the AI "
         "the client already uses: Claude, ChatGPT, Perplexity, Grok, Gemini or Copilot. Runs in the client's own "
         "accounts with their own keys; people approve every send, payment and hire.",
         "",
         "## Core pages",
         f"- [Agent catalog]({SITE}/agents.html): 13 agents for sales, customer success, back office and marketing",
         f"- [How it works]({SITE}/how-it-works.html): the five-step agent pattern, two-week process and safety rules",
-        f"- [Pricing]({SITE}/pricing.html): fixed setup prices, care plans and pricing rules",
+        f"- [Pricing]({SITE}/pricing.html): launch packages, care plans and pricing rules",
         f"- [ROI calculator]({SITE}/roi.html): estimate hours saved and payback",
         f"- [Case study]({SITE}/case-study.html): an AI sales prospecting agent built in four days",
         f"- [FAQ]({SITE}/faq.html): cost, data, ownership, safety",
