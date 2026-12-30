@@ -2,3 +2,22 @@
   publish = "."
   command = ""
   functions = "netlify/functions"
+
+# Retired page from the old "Placeholder AI" template
+[[redirects]]
+  from = "/services.html"
+  to = "/agents.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services"
+  to = "/agents.html"
+  status = 301
+  force = true
+
+# Sample dashboards: fictional data, keep out of search results
+[[headers]]
+  for = "/demos/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"

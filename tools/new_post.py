@@ -34,6 +34,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG_INDEX = os.path.join(ROOT, "blog.html")
 BLOG_DIR = os.path.join(ROOT, "blog")
 GRID_OPEN = '<div class="post-grid">'
+SUBDIRS = ["ai-agents", "integrations", "blog"]  # indexed folders (demos/ is noindex)
+EXCLUDE = {"services.html"}  # retired page, redirected in netlify.toml
 PLACEHOLDER = '<p style="color:var(--muted);grid-column:1/-1;">Posts coming soon.</p>'
 
 
@@ -51,6 +53,8 @@ def pretty_date(iso):
 
 
 def build_post(shell, p):
+    # drop the blog index's own canonical/OG/JSON-LD block (added by tools/seo_fix.py)
+    shell = re.sub(r"\n?\s*<!-- seo:start -->.*?<!-- seo:end -->", "", shell, flags=re.S)
     url = f"{SITE}/blog/{p['slug']}.html"
     faq = p.get("faq") or []
 
@@ -149,13 +153,15 @@ def write_sitemap():
     today = datetime.date.today().isoformat()
     urls = []
     for f in sorted(os.listdir(ROOT)):
-        if f.endswith(".html"):
+        if f.endswith(".html") and f not in EXCLUDE:
             loc = SITE + "/" if f == "index.html" else f"{SITE}/{f}"
             urls.append(loc)
-    if os.path.isdir(BLOG_DIR):
-        for f in sorted(os.listdir(BLOG_DIR)):
-            if f.endswith(".html"):
-                urls.append(f"{SITE}/blog/{f}")
+    for sub in SUBDIRS:
+        d = os.path.join(ROOT, sub)
+        if os.path.isdir(d):
+            for f in sorted(os.listdir(d)):
+                if f.endswith(".html"):
+                    urls.append(f"{SITE}/{sub}/{f}")
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls]
